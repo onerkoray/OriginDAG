@@ -2,7 +2,9 @@
 
 # OriginDAG
 
-[Open the interactive demo](https://origindag.korayoner.dev/) · [Offline downloads](https://github.com/onerkoray/OriginDAG/releases) · [Explore the ranking method](docs/RECOMMENDATIONS.md)
+[![Showcase checks](https://github.com/onerkoray/OriginDAG/actions/workflows/showcase.yml/badge.svg?branch=main)](https://github.com/onerkoray/OriginDAG/actions/workflows/showcase.yml)
+
+[Open the interactive demo](https://origindag.korayoner.dev/) · [Offline downloads](https://github.com/onerkoray/OriginDAG/releases/tag/showcase-v0.15.1-rc.2) · [Explore the ranking method](docs/RECOMMENDATIONS.md)
 
 **Can a more expensive supplier reduce total cost?** Try it with electric motors, road bicycles, cotton T-shirts or chocolate. A switch from Orbit to Spoke adds €19.95 to the bicycle order, removes €50 of illustrative duty and brings delivery forward by two days.
 
