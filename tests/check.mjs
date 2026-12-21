@@ -19,6 +19,7 @@ function files(dir = '') {
 }
 assert.deepEqual(files().sort(), approved.sort(), 'Unexpected files in showcase');
 for (const f of approved) {
+  if (f === 'dist/og.png') continue;
   if (f.endsWith('.woff2')) {
     assert.equal(readFileSync(f).subarray(0,4).toString(), 'wOF2');
     continue;
@@ -39,8 +40,8 @@ for (const f of approved) {
 }
 const deployment = JSON.parse(read('vercel.json'));
 assert.equal(deployment.outputDirectory, 'dist');
-assert.equal(deployment.buildCommand, '');
-assert.equal(approved.filter(f => f.startsWith('dist/')).length, 23);
+assert.equal(deployment.buildCommand, 'node tests/site.mjs');
+assert.equal(approved.filter(f => f.startsWith('dist/')).length, 26);
 const data = read('dist/samples.js');
 assert.equal(createHash('sha256').update(data).digest('hex'),'fa6340af670e4e4c5f7ab6d968c238c898b73476c9834848125cf241c9a6bdc9');
 const records = JSON.parse(data.split('const samples=')[1].trim().slice(0,-1));
@@ -57,11 +58,5 @@ assert.doesNotMatch(page,/<script[^>]+src=|url\(fonts|<link rel="stylesheet"|<if
 assert(page.includes(read('dist/app.js').trim()));
 assert(page.includes(data.trim()));
 for (const [,ref] of page.matchAll(/href="#([^"]+)"/g)) assert(page.includes('id="'+ref+'"'),ref);
-await import('./plans.mjs');
+await import('./site.mjs');
 console.log('Verified file list, links, 26 records and self-contained HTML.');
-await import('./trade.mjs');
-
-await import('./sectors.mjs');
-await import('./bom.mjs');
-await import('./compare.mjs');
-await import('./recommend.mjs');

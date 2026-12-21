@@ -1,0 +1,27 @@
+name: Showcase checks
+on:
+  push:
+    branches: [main]
+    tags: ['showcase-v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Demo and publishing checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Check scenarios, metadata and public files
+        run: node tests/check.mjs
+      - name: Build the offline demo and check the working tree
+        run: |
+          node scripts/standalone.mjs
+          git diff --exit-code

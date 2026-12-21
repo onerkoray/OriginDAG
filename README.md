@@ -2,7 +2,7 @@
 
 # OriginDAG
 
-[Open the interactive demo](https://origindag.korayoner.dev/) · [Explore the ranking method](docs/RECOMMENDATIONS.md)
+[Open the interactive demo](https://origindag.korayoner.dev/) · [Offline downloads](https://github.com/onerkoray/OriginDAG/releases) · [Explore the ranking method](docs/RECOMMENDATIONS.md)
 
 **Can a more expensive supplier reduce total cost?** Try it with electric motors, road bicycles, cotton T-shirts or chocolate. A switch from Orbit to Spoke adds €19.95 to the bicycle order, removes €50 of illustrative duty and brings delivery forward by two days.
 
@@ -98,6 +98,12 @@ node scripts/standalone.mjs
 
 The second command writes `OriginDAG-Advisor-0.15.1.html` locally. It embeds the same interface, records, fonts and notices. Neither command publishes anything.
 
-For feedback, contact iletisim@korayoner.dev. Please use fictional inputs in feedback. Keep supplier identities, invoices, credentials and customs documents private.
+For feedback, contact iletisim@korayoner.dev. ## Publishing checks
+
+[GitHub Actions](https://github.com/onerkoray/OriginDAG/actions/workflows/showcase.yml) runs the full checks on pull requests, pushes to main and showcase tags. The [Vercel configuration](vercel.json) runs `node tests/site.mjs` before serving the static files in `dist/`. The checks cover supplier rankings, material totals, delivery dates, recorded origin decisions and publishing metadata. They also reject unlisted assets and unexpected changes to fonts or the social image.
+
+The web release contains only the site files. The standalone HTML works offline and uses the same recorded examples. Both exclude the research engine. Each release includes SHA-256 checksums for its two downloads.
+
+Please use fictional inputs in feedback. Keep supplier identities, invoices, credentials and customs documents private.
 
 [Koray Öner](https://korayoner.dev/) · [Project directory](https://oss.korayoner.dev/) · [GitHub profile](https://github.com/onerkoray)

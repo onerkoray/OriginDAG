@@ -1,5 +1,11 @@
 # Showcase changes
 
+## Publication checks · showcase-v0.15.1-rc.2 · 21 December 2026
+
+- Added search and sharing metadata, a social preview, a sitemap and crawler instructions.
+- Added automated checks for the public file list, image metadata and demo scenarios on GitHub and Vercel.
+- Packaged the offline demo and static site with checksums. The recorded cases and private research build are unchanged.
+
 ## Supplier recommendations · showcase-v0.15.1-rc.1 · 21 December 2026
 
 - Ranked enabled pairs by feasible volume, origin, duty, total cost and delivery across all four products. Added selectable priorities and per-order reasons.

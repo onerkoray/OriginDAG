@@ -48,3 +48,10 @@
 !/tests/recommend.mjs
 !/docs/RECOMMENDATIONS.md
 !/vercel.json
+!/.github/
+!/.github/workflows/
+!/.github/workflows/showcase.yml
+!/dist/og.png
+!/dist/robots.txt
+!/dist/sitemap.xml
+!/tests/site.mjs
