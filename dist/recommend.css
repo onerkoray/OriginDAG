@@ -1,0 +1,256 @@
+#advice {
+  margin: 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--a) 42%, var(--l));
+  border-radius: 12px;
+  background: linear-gradient(105deg, var(--kd-accent-bg), transparent 70%), var(--paper);
+  padding: 16px 18px;
+}
+#singleAdvice,
+#compareAdvice {
+  border-bottom: 1px solid var(--l);
+}
+.advHeader,
+.advHeader h3,
+.advHeader label,
+.advBottom,
+.advButtons,
+.advLead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.advHeader,
+.advBottom {
+  justify-content: space-between;
+}
+.advHeader svg {
+  width: 21px;
+  height: 21px;
+  stroke: var(--a);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.advHeader label,
+.advMetrics small,
+#adviceResult p,
+#adviceNotes p,
+.advLead span {
+  font-size: 12px;
+  color: var(--m);
+  line-height: 1.55;
+}
+#planning #objective {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.advLead {
+  margin: 6px 0 14px;
+  gap: 7px 15px;
+}
+.advLead strong {
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 590;
+  letter-spacing: -0.04em;
+}
+#advice .saving {
+  color: var(--ok);
+}
+#advice .extra {
+  color: var(--amber);
+}
+.advMetrics {
+  display: grid;
+  grid-template-columns: 0.85fr 0.9fr 1fr 1.6fr;
+  gap: 12px;
+}
+.advMetrics > div + div {
+  border-left: 1px solid var(--l);
+  padding-left: 18px;
+}
+.advMetrics b {
+  display: block;
+  font: 550 15px/1.6 var(--mono);
+  letter-spacing: -0.03em;
+}
+#adviceResult p {
+  font-size: 13px;
+  margin: 11px 0 13px;
+  color: var(--t);
+}
+.advBottom {
+  border-top: 1px solid var(--l);
+  padding-top: 12px;
+}
+#advice details {
+  border: none;
+  padding: 0;
+}
+#advice summary {
+  font-size: 13px;
+  padding: 6px 0;
+  color: var(--a);
+  gap: 8px;
+}
+#advice summary:after {
+  content: '+';
+  font: 15px var(--mono);
+}
+#advice [open] summary:after {
+  content: '−';
+}
+.advButtons button {
+  font-size: 12px;
+  font-weight: 560;
+  border: 1px solid var(--l);
+  border-radius: 7px;
+  padding: 8px 13px;
+}
+#applyBest:enabled {
+  color: var(--ink);
+  background: var(--a);
+  border-color: var(--a);
+}
+.advButtons button:hover:enabled {
+  box-shadow: 0 0 0 2px var(--a);
+}
+.advButtons button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+#adviceNotes p {
+  margin: 10px 0;
+}
+#adviceNotes b {
+  color: var(--t);
+  font-weight: 590;
+}
+.advTable {
+  overflow: auto;
+  border: 1px solid var(--l);
+  border-radius: 8px;
+}
+.advTable table {
+  border-collapse: collapse;
+  width: 100%;
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.advTable td,
+.advTable th {
+  text-align: right;
+  padding: 9px;
+  border-bottom: 1px solid var(--hair);
+}
+.advTable th,
+.advTable td:first-child {
+  font: 540 12px var(--kd-sans, Inter, sans-serif);
+}
+.advTable td:first-child,
+.advTable th:first-child {
+  text-align: left;
+}
+.advTable th {
+  color: var(--m);
+  background: var(--panel);
+}
+.advTable .leader {
+  color: var(--ok);
+  background: var(--kd-accent-bg);
+}
+#edition {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 7%;
+  margin: 72px 0 76px;
+  padding: 32px;
+  border: 1px solid var(--l);
+  border-radius: 14px;
+  background: var(--panel);
+}
+#edition span {
+  font: 550 11px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--a);
+}
+#edition h2 {
+  margin: 10px 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+#edition h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+#edition p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--m);
+  margin-top: 5px;
+}
+.editionLines article + article {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--l);
+}
+@media (max-width: 900px) {
+  .advMetrics {
+    grid-template-columns: 1fr 1.5fr;
+  }
+  .advMetrics > div:nth-child(3) {
+    border: 0;
+    padding: 0;
+  }
+  #edition {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
+  }
+}
+@media (max-width: 650px) {
+  #advice {
+    margin: 10px;
+    padding: 12px;
+  }
+  .advHeader label,
+  .advButtons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .advButtons button {
+    flex: 1;
+    padding: 8px 5px;
+  }
+  .advMetrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .advMetrics > div + div {
+    padding-left: 8px;
+  }
+  .advMetrics b {
+    font-size: 12px;
+  }
+  .advMetrics > div:last-child b {
+    font-size: 11px;
+  }
+  .advLead {
+    margin: 12px 0;
+  }
+  #adviceResult p {
+    font-size: 12px;
+  }
+  #planning #objective {
+    max-width: 100%;
+  }
+}
+
+.advImpact {
+  margin: -5px 0 13px;
+  font-size: 12px;
+  color: var(--m);
+  line-height: 1.6;
+}

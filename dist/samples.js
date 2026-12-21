@@ -1,0 +1,2 @@
+// Selected outputs from OriginDAG 0.15.1-preview.1. Input and recorded outcome only.
+const samples={"bike": [[3500, true], [3750, true], [4000, true], [4250, true], [4400, true], [4499, true], [4500, true], [4501, false], [4600, false], [4750, false], [5000, false]], "chocolate": [[300, true], [325, true], [350, true], [375, true], [390, true], [399, true], [400, true], [401, false], [410, false], [425, false], [450, false]], "steelold": [["720610", true], ["720690", true], ["720711", false], ["720712", false]]};

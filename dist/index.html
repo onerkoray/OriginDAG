@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Compare supplier costs, adjust an interactive production Gantt chart and trace preferential origin through a bill of materials.">
+<link rel="canonical" href="https://origindag.korayoner.dev/">
+<title>OriginDAG · Rules of origin, part by part</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="samples.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="planner.css">
+<script defer src="plans.js"></script>
+<script defer src="trade.js"></script>
+<script defer src="sectors.js"></script>
+<link rel="stylesheet" href="bom.css">
+<script defer src="bom.js"></script>
+<link rel="stylesheet" href="compare.css">
+<script defer src="compare.js"></script>
+<link rel="stylesheet" href="recommend.css">
+<script defer src="recommend.js"></script>
+<script defer src="planner.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#planning">Skip to interactive demo</a>
+<header><div class="wrap bar">
+<a class="kd-brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="7" fill="#181e2d"/><path d="M8 8 24 16 8 24Z" stroke="#94aafd" stroke-width="1.7"/><circle cx="8" cy="8" r="3.8" fill="#93aaff"/><circle cx="8" cy="24" r="3.8" fill="#e5ebff"/><circle cx="24" cy="16" r="4" fill="#e9aa51"/></svg><span>OriginDAG</span><small>by Koray Öner</small></a>
+<nav aria-label="Main"><a href="#planning">Planning</a><a href="#demo">Examples</a><a href="#scope">Scope</a></nav>
+<div class="links">
+<a href="https://oss.korayoner.dev/" class="other">OSS directory <svg viewBox="0 0 18 18"><path d="M4 14 14 4M5 4h9v9"/></svg></a>
+<button id="theme" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></button>
+<a class="github" href="https://github.com/onerkoray/OriginDAG" title="OriginDAG on GitHub" aria-label="OriginDAG on GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.24.83 1.24.83.72 1.24 1.89.88 2.35.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.33c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg></a>
+</div></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copyblock">
+<div class="kicker"><i></i>Research preview<span>v0.15.1-preview.1</span></div>
+<h1>Rules of origin,<br><em>part by part.</em></h1>
+<p>Find a supplier plan for your priorities. Compare origin, duty, total cost and delivery across four sample products.</p>
+<div class="cta"><a href="#planning" class="primary">Run the demo <svg viewBox="0 0 20 20"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a><a href="#edition" class="secondary">Full edition <svg viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="drawing"><svg class="cycle" viewBox="0 0 650 428" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Technical drawing of the bicycle sample, with a Taiwanese frame, two wheel assemblies and a British drive" role="group">
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="var(--paint1)"/><stop offset=".46" stop-color="var(--paint2)"/><stop offset="1" stop-color="var(--paint3)"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="var(--rim)"/><stop offset="1" stop-color="var(--mid)"/></linearGradient>
+ <pattern id="paper" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="var(--grid)" stroke-width="1"/><circle r="1" fill="var(--grid)"/></pattern>
+ <radialGradient id="fade"><stop offset=".58" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="sheet"><rect width="650" height="428" fill="url(#fade)"/></mask>
+ <g id="wheel"><circle cx="0" cy="0" r="109" stroke="var(--rim)" stroke-width="1.7"/><circle cx="0" cy="0" r="104" stroke="var(--tyre)" stroke-width="7"/><circle cx="0" cy="0" r="100" stroke="var(--rim)" stroke-width="1.4"/><circle cx="0" cy="0" r="94" stroke="var(--mid)" stroke-width="3"/><circle cx="0" cy="0" r="91" stroke="var(--rim)" stroke-width="1.1"/><circle cx="0" cy="0" r="90" stroke="var(--fine)" stroke-width="0.6"/><path d="M5.63 5.68L91.00 0.00" stroke="var(--wire)" stroke-width=".9"/><path d="M6.75 -4.29L88.72 20.25" stroke="var(--wire)" stroke-width=".9"/><path d="M2.61 7.56L81.99 39.48" stroke="var(--wire)" stroke-width=".9"/><path d="M7.95 -0.93L71.15 56.74" stroke="var(--wire)" stroke-width=".9"/><path d="M-0.93 7.95L56.74 71.15" stroke="var(--wire)" stroke-width=".9"/><path d="M7.56 2.61L39.48 81.99" stroke="var(--wire)" stroke-width=".9"/><path d="M-4.29 6.75L20.25 88.72" stroke="var(--wire)" stroke-width=".9"/><path d="M5.68 5.63L0.00 91.00" stroke="var(--wire)" stroke-width=".9"/><path d="M-6.79 4.23L-20.25 88.72" stroke="var(--wire)" stroke-width=".9"/><path d="M2.68 7.54L-39.48 81.99" stroke="var(--wire)" stroke-width=".9"/><path d="M-7.95 0.86L-56.74 71.15" stroke="var(--wire)" stroke-width=".9"/><path d="M-0.86 7.95L-71.15 56.74" stroke="var(--wire)" stroke-width=".9"/><path d="M-7.54 -2.68L-81.99 39.48" stroke="var(--wire)" stroke-width=".9"/><path d="M-4.23 6.79L-88.72 20.25" stroke="var(--wire)" stroke-width=".9"/><path d="M-5.63 -5.68L-91.00 0.00" stroke="var(--wire)" stroke-width=".9"/><path d="M-6.75 4.29L-88.72 -20.25" stroke="var(--wire)" stroke-width=".9"/><path d="M-2.61 -7.56L-81.99 -39.48" stroke="var(--wire)" stroke-width=".9"/><path d="M-7.95 0.93L-71.15 -56.74" stroke="var(--wire)" stroke-width=".9"/><path d="M0.93 -7.95L-56.74 -71.15" stroke="var(--wire)" stroke-width=".9"/><path d="M-7.56 -2.61L-39.48 -81.99" stroke="var(--wire)" stroke-width=".9"/><path d="M4.29 -6.75L-20.25 -88.72" stroke="var(--wire)" stroke-width=".9"/><path d="M-5.68 -5.63L-0.00 -91.00" stroke="var(--wire)" stroke-width=".9"/><path d="M6.79 -4.23L20.25 -88.72" stroke="var(--wire)" stroke-width=".9"/><path d="M-2.68 -7.54L39.48 -81.99" stroke="var(--wire)" stroke-width=".9"/><path d="M7.95 -0.86L56.74 -71.15" stroke="var(--wire)" stroke-width=".9"/><path d="M0.86 -7.95L71.15 -56.74" stroke="var(--wire)" stroke-width=".9"/><path d="M7.54 2.68L81.99 -39.48" stroke="var(--wire)" stroke-width=".9"/><path d="M4.23 -6.79L88.72 -20.25" stroke="var(--wire)" stroke-width=".9"/><path transform="rotate(0.00)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(25.71)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(51.43)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(77.14)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(102.86)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(128.57)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(154.29)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(180.00)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(205.71)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(231.43)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(257.14)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(282.86)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(308.57)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><path transform="rotate(334.29)" d="M0 -102h5M7 -102h3" stroke="var(--fine)" stroke-width=".7"/><circle r="108" stroke="var(--fine)" stroke-dasharray="2 3" stroke-width="2"/><circle r="95" stroke="var(--rim)" stroke-dasharray="19 190" stroke-width="2"/><circle r="23" stroke="var(--rim)" stroke-width="1.2"/><circle r="20" stroke="var(--mid)" stroke-width="3" stroke-dasharray="5 2"/><path d="M0 -20L5 -5" stroke="var(--mid)" stroke-width="2" transform="rotate(0)"/><path d="M0 -20L5 -5" stroke="var(--mid)" stroke-width="2" transform="rotate(60)"/><path d="M0 -20L5 -5" stroke="var(--mid)" stroke-width="2" transform="rotate(120)"/><path d="M0 -20L5 -5" stroke="var(--mid)" stroke-width="2" transform="rotate(180)"/><path d="M0 -20L5 -5" stroke="var(--mid)" stroke-width="2" transform="rotate(240)"/><path d="M0 -20L5 -5" stroke="var(--mid)" stroke-width="2" transform="rotate(300)"/><circle r="9" fill="var(--tyre)" stroke="var(--rim)" stroke-width="1.6"/><circle r="4" stroke="var(--rim)" stroke-width="2"/></g>
+</defs>
+<rect width="650" height="428" fill="url(#paper)" mask="url(#sheet)"/>
+<g stroke="var(--fine)" stroke-width=".9"><path d="M20 365H630M155 117V384M502 113V384M24 255H626M292 95V354" stroke-dasharray="4 5"/><path d="M36 365h240m106 0h240"/></g>
+<g fill="none" stroke-linejoin="round">
+ <use href="#wheel" x="155" y="255"/><use href="#wheel" x="502" y="255"/>
+ <path d="M240 155L222 83M440 132L424 83 468 76" stroke="var(--mid)" stroke-width="10"/>
+ <path d="M237 151L219 82M437 132L421 81 466 73" stroke="var(--rim)" stroke-width="1.6"/>
+ <path d="M188 72Q196 69 219 74L257 77Q267 77 264 83L222 86 198 83Z" fill="var(--tyre)" stroke="var(--rim)" stroke-width="1.6"/>
+ <path d="M201 83L221 91 250 84M193 77L214 80" stroke="var(--mid)" stroke-width="2"/>
+ <path d="M466 78L488 74C511 71 506 102 495 109L478 112" stroke="var(--mid)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M466 74L490 70C516 69 507 108 494 112L479 115M463 81L489 78" stroke="var(--rim)" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M480 76L490 62 497 62 494 78 487 84Z" fill="var(--mid)" stroke="var(--rim)"/>
+ <path d="M497 80L504 100" stroke="var(--rim)" stroke-width="2.5"/>
+ <path d="M441 86Q459 96 457 129T473 181" stroke="var(--mid)" stroke-width="1.6"/>
+ <path d="M290 278L254 244L239 244" stroke="var(--mid)" stroke-width="6"/>
+ <path d="M156 255L243 138M155 256L291 279" stroke="var(--paint1)" stroke-width="8"/>
+ <path d="M156 255L243 138M155 256L291 279" stroke="var(--paint3)" stroke-width="5"/>
+ <path d="M237 128L428 98 435 114 251 142Z" fill="url(#blue)" stroke="var(--paint1)" stroke-width="1.7"/>
+ <path d="M280 277L230 113 242 110 302 273Z" fill="url(#blue)" stroke="var(--paint1)" stroke-width="1.6"/>
+ <path d="M287 268L435 132 452 147 299 287Z" fill="url(#blue)" stroke="var(--paint1)" stroke-width="1.7"/>
+ <path d="M419 98L439 92 457 145 435 154Z" fill="url(#blue)" stroke="var(--paint1)" stroke-width="1.7"/>
+ <path d="M439 154L455 148Q478 219 506 255L497 259Q467 228 439 154Z" fill="url(#blue)" stroke="var(--paint1)" stroke-width="1.6"/>
+ <path d="M243 130L421 103M307 255L430 143M240 141L279 261" stroke="var(--glint)" stroke-width="1.9"/>
+ <path d="M430 142L444 157M434 138L448 153" stroke="var(--amber)" stroke-width="3"/>
+ <path d="M324 249L384 195" stroke="var(--glint)" stroke-width="2.5" stroke-dasharray="6 3 3 2"/>
+ <path d="M423 104L441 98M437 149L454 143M232 119L242 116" stroke="var(--tyre)" stroke-width="3"/>
+ <path d="M397 179L402 185M385 191L390 196M263 185L270 183" stroke="var(--rim)" stroke-width="1.5"/>
+ <circle cx="502" cy="255" r="5" fill="var(--tyre)" stroke="var(--rim)" stroke-width="1.6"/>
+ <g transform="translate(155 255)"><circle r="14" stroke="var(--rim)" stroke-width="2.5" stroke-dasharray="2 2"/><circle r="10" fill="var(--tyre)" stroke="var(--mid)" stroke-width="4"/><path d="M-2 0L-9 15 3 29 11 44" stroke="var(--mid)" stroke-width="5"/><circle cx="11" cy="44" r="6" fill="var(--tyre)" stroke="var(--rim)"/><circle r="4" fill="var(--rim)"/></g>
+ <g transform="translate(291 278)"><circle r="32" stroke="var(--rim)" stroke-width="3" stroke-dasharray="3 2"/><circle r="29" stroke="var(--mid)" stroke-width="5"/><circle r="23" stroke="var(--rim)" stroke-width="1.8"/><path d="M-3 0L-5-22H4L7 0Z" fill="var(--mid)" transform="rotate(0)"/><path d="M-3 0L-5-22H4L7 0Z" fill="var(--mid)" transform="rotate(72)"/><path d="M-3 0L-5-22H4L7 0Z" fill="var(--mid)" transform="rotate(144)"/><path d="M-3 0L-5-22H4L7 0Z" fill="var(--mid)" transform="rotate(216)"/><path d="M-3 0L-5-22H4L7 0Z" fill="var(--mid)" transform="rotate(288)"/><circle r="11" fill="var(--tyre)" stroke="var(--rim)" stroke-width="2"/></g>
+ <path d="M155 241L291 245A33 33 0 0 1 291 311L165 305 141 266Q134 243 155 241Z" stroke="var(--rim)" stroke-width="1.9" stroke-dasharray="2 1"/>
+ <path d="M291 278L331 313" stroke="var(--tyre)" stroke-width="10"/><path d="M291 278L331 313" stroke="url(#metal)" stroke-width="7"/>
+ <path d="M324 315L348 315" stroke="var(--rim)" stroke-width="5"/><circle cx="291" cy="278" r="4" fill="var(--rim)"/>
+</g>
+<g class="leaders" stroke="var(--a)" stroke-width="1.1"><path d="M89 188L40 139V110H75M333 121V58L351 40H415M318 289L361 332V376H397"/>
+</g><a href="#demo" data-part="wheel" aria-label="Inspect the wheel in the demo"><circle cx="89" cy="188" r="22" fill="transparent"/><rect x="31" y="79" width="100" height="131" fill="transparent"/><circle cx="89" cy="188" r="10" fill="var(--kd-bg)" stroke="var(--a)" stroke-width="1.5"/><circle cx="89" cy="188" r="4.5" fill="var(--amber)"/><text class="callout" x="36" y="99"><tspan fill="var(--a)">01</tspan> Wheel</text></a><a href="#demo" data-part="frame" aria-label="Inspect the frame in the demo"><circle cx="333" cy="121" r="22" fill="transparent"/><rect x="311" y="9" width="130" height="134" fill="transparent"/><circle cx="333" cy="121" r="10" fill="var(--kd-bg)" stroke="var(--a)" stroke-width="1.5"/><circle cx="333" cy="121" r="4.5" fill="var(--amber)"/><text class="callout" x="346" y="29"><tspan fill="var(--a)">02</tspan> Frame</text></a><a href="#demo" data-part="drive" aria-label="Inspect the drive in the demo"><circle cx="318" cy="289" r="22" fill="transparent"/><rect x="296" y="267" width="170" height="142" fill="transparent"/><circle cx="318" cy="289" r="10" fill="var(--kd-bg)" stroke="var(--a)" stroke-width="1.5"/><circle cx="318" cy="289" r="4.5" fill="var(--amber)"/><text class="callout" x="371" y="399"><tspan fill="var(--a)">03</tspan> Drive</text></a><g stroke="var(--fine)" stroke-width="1"><path d="M34 33h14m-7-7v14M600 33h14m-7-7v14M34 391h14m-7-7v14M600 391h14m-7-7v14"/></g></svg></div>
+</section>
+<section id="planning" aria-labelledby="planTitle">
+<div class="demoheading"><h2 id="planTitle">Origin & production</h2>
+<div class="scenes" role="group" aria-label="Planning presets">
+<button data-scene="45507">Base case</button><button data-scene="45407">Rush order</button><button data-scene="45504">Supply shortage</button><button data-scene="33412">Extended shift</button>
+</div></div>
+<div class="products" role="group" aria-label="Integrated product">
+<button data-product="motor" aria-pressed="true"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="4"/><path d="M25 15h5v4h-5M8 9V6h9v3M9 13v7m4-7v7m4-7v7m4-7v7M8 24l-2 3h19l-2-3M2 13v7"/></svg><span>Motors<small>Steel kit · TR → GB</small></span></button>
+<button data-product="bike" aria-pressed="false"><svg viewBox="0 0 32 32"><circle cx="7" cy="20" r="5.5"/><circle cx="25" cy="20" r="5.5"/><path d="m7 20 6-10 4 10H7m10 0 6-10m2 10-4-14h-4M10 10h6m-3 2h9"/></svg><span>Bicycles<small>Frame · GB → EU</small></span></button>
+<button data-product="trshirt" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M12 5 6 7l-5 8 6 3 2-4v13h14V14l2 4 6-3-5-8-6-2c-1 5-7 5-8 0ZM10 6c1 7 11 7 12 0M9 24h14M4 12l5 3m14 0 5-3"/></svg><span>Textiles<small>Jersey · TR → CH</small></span></button>
+<button data-product="chocolate" aria-pressed="false"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M6 12h20M6 20h20M16 3v26M9 6h4m6 0h4M9 15h4m6 0h4M9 23h4m6 0h4"/></svg><span>Chocolate<small>Sugar · GB → EU</small></span></button>
+</div>
+<div class="planModes">
+<div class="scenes" role="group" aria-label="Workspace view"><button id="singleMode" aria-pressed="true">Production plan</button><button id="dualMode" aria-controls="dual" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></svg>Compare scenarios</button></div>
+<span id="modeTip">Compare two supplier plans for the same orders.</span>
+</div>
+<section id="dual" class="workbench" aria-label="Supplier scenarios" hidden>
+<div class="duoHead"><div><h3 id="duoProduct"></h3><small id="duoFacts"></small></div>
+<div class="duoActions"><label>MFN rate <select id="duoRate" aria-label="Comparison MFN rate"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option></select></label>
+<button data-duo="swap">⇄ Swap</button><button aria-label="Reset comparison" data-duo="reset">Reset</button><button data-duo="csv">Export CSV</button></div></div>
+<div id="compareAdvice"></div><div id="duoBody"></div>
+<div class="duoNote">Both plans use the same quantities, deadline and shifts. Both columns allow all sample suppliers. Recommendations respect the suppliers enabled in Production plan. Applying a plan enables its suppliers and loads the selected rate. A new assignment replaces manual schedule edits. Illustrative duties exclude VAT, freight and other charges.</div>
+</section>
+<div class="workbench" id="singlePlan">
+<div class="toolbar"><div class="meta"><strong id="productTitle">Electric motors</strong><span id="productRoute">TR → GB</span><span id="productHS" class="hsTag">HS 850110</span><span>15–19 Jun 2026</span></div>
+<div class="tools"><button id="resetPlan"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg>Reset plan</button><button id="csv"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export CSV</button></div></div>
+<div class="settings">
+<label><span><i class="dot order0"></i>Order A</span><select id="qtyA"><option value="3">3 motors</option><option value="4">4 motors</option><option value="5">5 motors</option></select></label>
+<label><span><i class="dot order1"></i>Order B</span><select id="qtyB"><option value="3">3 motors</option><option value="4">4 motors</option><option value="5">5 motors</option></select></label>
+<label>Delivery deadline<select id="deadline"><option value="4">Thu, 18 Jun</option><option value="5">Fri, 19 Jun</option></select></label>
+<label>Line availability<select id="shift"><option value="0">Standard shifts</option><option value="1">Extended shifts</option></select></label>
+</div>
+<div class="indicators" id="indicators" aria-live="polite"></div>
+<div id="ordersPanel">
+<div class="orderHead"><div><h3>Origin by order</h3><small id="treatyTitle">Türkiye–UK FTA · HS 850110 · 18 Jun 2026</small></div>
+<label>Illustrative MFN rate<select aria-label="Illustrative MFN rate" id="rate"><option value="0">0%</option><option value="5">5%</option><option value="10" selected>10%</option><option value="15">15%</option></select></label></div>
+<div id="trades"></div>
+<div class="tradeSummary"><span id="breakdown"></span><span id="change" role="status"></span></div>
+</div>
+<div id="singleAdvice"><section id="advice" aria-labelledby="adviceTitle">
+<div class="advHeader">
+<h3 id="adviceTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v9l-8 8-8-8zM8 11l3 3 5-6"/></svg>Recommended plan</h3>
+<label>Priority<select id="objective" aria-label="Recommendation priority"><option value="origin">Origin first</option><option value="cost">Lowest total</option><option value="early">Earliest delivery</option><option value="duty">Lowest duty</option></select></label>
+</div>
+<div id="adviceResult" role="status"></div>
+<div class="advBottom"><details id="advExplain"><summary>Why this plan?</summary></details>
+<div class="advButtons"><button id="reviewBest">Compare with current</button><button id="applyBest">Use recommendation</button></div></div>
+<div id="adviceNotes" hidden></div>
+</section>
+</div>
+<section id="bill" aria-labelledby="billTitle">
+<div class="billTop"><h3 id="billTitle">BOM &amp; origin</h3>
+<div class="scenes" id="billOrders" role="group" aria-label="Inspect order">
+<button data-bill="0"><i class="dot order0"></i>Order A <span></span></button>
+<button data-bill="1"><i class="dot order1"></i>Order B <span></span></button>
+</div>
+<div class="scenes" id="billViews" role="group" aria-label="Bill of materials view">
+<button data-mode="tree">Origin tree</button><button data-mode="list">Materials</button></div></div>
+<div class="billGrid">
+<div class="billMain"><div id="billCanvas" role="group" aria-label="Select a component"></div>
+<div id="billLegend"></div><div id="billSteps" aria-label="Linked Gantt operations"></div></div>
+<div id="billDetails" aria-live="polite"></div>
+</div></section>
+<div class="board">
+<div class="supply">
+<div class="planhead"><h3 id="materialLabel">Available suppliers</h3><button id="rank" aria-haspopup="dialog">Compare all ↗</button></div>
+<div id="vendors"></div>
+<div id="impact"></div><button id="factory">Minimize factory cost</button><button id="optimize" class="primary">Optimize sourcing</button>
+</div>
+<div class="production">
+<div class="planhead"><h3>Production Gantt</h3><div class="scenes" id="zoom" role="group" aria-label="Timeline scale"><button data-view="0">Week</button><button data-view="1">Day</button></div></div>
+<div class="legendline"><span><i class="dot order0"></i>Order A</span><span><i class="dot order1"></i>Order B</span><span><i class="stripe"></i>Setup</span><span id="scale"></span></div>
+<div id="schedule"></div>
+<div id="edit"></div>
+<div id="notice" role="status"></div>
+</div></div>
+<div class="planFoot"><span id="planState"></span><button id="undo">↶ Undo move</button><button id="restore">Restore schedule</button></div>
+<details class="explain"><summary>Cost assumptions &amp; controls</summary><p><span id="recipeText"></span> Factory cost includes all materials, setup and machine time. Total cost adds import duty. Freight, VAT and other charges are excluded.</p>
+<p>In Week view each cell represents one line’s available shift. The striped part is setup. Transit takes one day. Select a day for a shared clock, or drag an operation along its row. You can also select a bar and use the day and minute controls. Manual edits preserve the original quantities, rates and supplier choices. Changing suppliers, quantities, shifts or deadlines replaces manual edits. Changing the illustrative duty rate preserves the schedule.</p>
+<p><span id="basis"></span> A passing order uses a hypothetical 0% preferential rate with proof assumed. A failing order uses the selected illustrative rate. These figures are fictional. Held orders carry no current costs or origin decision. Origin results were recorded with the private engine. The new sector schedules are precomputed examples using fixed operation times. The motor schedules use the private planner. No customs or purchase orders are issued.</p></details>
+</div>
+<dialog id="ranking" aria-labelledby="rankTitle"><div class="modalhead"><h2 id="rankTitle">Compare order assignments</h2><button aria-label="Close supplier comparison" id="rankClose">✕</button></div><p id="rankSummary"></p><div id="rows"></div><p>Choose a row to load both suppliers and the schedule. All nine pairs are shown, including disabled suppliers. Loading a pair enables its suppliers. Plans prioritize scheduled volume, then order A, then total cost including duty. Only scheduled units incur cost.</p></dialog>
+<dialog id="whyOrigin" aria-labelledby="whyTitle"><div class="modalhead"><h2 id="whyTitle">Order details</h2><button id="whyClose" aria-label="Close origin details">✕</button></div><div id="whyBody"></div></dialog>
+</section>
+<section id="demo" aria-labelledby="demotitle">
+<div class="demoheading"><h2 id="demotitle">Other origin examples</h2><div class="picker" role="group" aria-label="Product example">
+<button data-case="bike" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-8 3 8H5m8 0 4-9m2 9L16 4h-3M8 6h4"/></svg>Bicycle</button>
+<button data-case="chocolate" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/></svg>Chocolate</button>
+<button data-case="steelold" aria-pressed="false"><svg viewBox="0 0 24 24"><ellipse cx="10" cy="12" rx="8" ry="9"/><ellipse cx="10" cy="12" rx="3" ry="4"/><path d="M10 3h4a8 9 0 0 1 0 18h-4"/></svg>Steel coil</button>
+</div></div>
+<div class="workbench">
+<div class="toolbar"><div class="meta"><strong id="treaty"></strong><span id="route"></span><span id="date"></span></div>
+<div class="tools"><button id="reset" title="Restore the original example"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg>Reset</button><button id="compare" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v16h-7z"/></svg>Compare</button><button id="save"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save report</button></div></div>
+<div class="split">
+<div class="visual">
+<div class="graphTitle"><h3>Bill of materials</h3><div id="count"></div></div>
+<div id="diagram" aria-label="Select a component to inspect its role"></div>
+<div id="inspect" aria-live="polite"></div>
+</div>
+<div class="result">
+<div class="outcome"><h3>Decision</h3><div id="verdict" role="status"></div></div>
+<div id="measure"></div>
+<div class="adjust"><label id="caption" for="range"></label><output for="range" id="amount"></output></div>
+<div id="adjuster"><button id="less" aria-label="Previous sample">−</button><input id="range" type="range" min="0" step="1" value="6" max="10" aria-describedby="instruction"><button id="more" aria-label="Next sample">+</button></div>
+<div id="choices" role="group" aria-label="Input HS code" hidden></div>
+<div id="track" role="group" aria-label="Recorded outcomes"></div><div class="hint"><span id="instruction"></span><button id="jump"></button></div>
+<div id="reason" aria-live="polite"></div>
+</div>
+</div>
+<div class="under"><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v1"/></svg>Recorded examples only. No files or business data required.</span><button id="showTrace" aria-expanded="false" aria-controls="trace">View decision trace <svg viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg></button></div>
+<div id="trace" hidden></div>
+</div>
+<noscript>This offline demo requires JavaScript to display the recorded samples.</noscript>
+</section>
+<section id="method">
+<div class="sectionTitle"><h2>How it works</h2><span>From bill of materials to decision</span></div>
+<div class="methodgrid">
+<article><b>01</b><h3>Map the assembly</h3><p>Follow inputs into intermediate parts and the finished product. A component can feed more than one assembly.</p></article>
+<article><b>02</b><h3>Check the product rule</h3><p>The engine selects a rule by trade route, date and HS code. It evaluates each assembly using the evidence supplied.</p></article>
+<article><b>03</b><h3>Review the decision</h3><p>Find the input that determined the result. Compare nearby scenarios and save a short record of the example.</p></article>
+</div>
+</section>
+<section id="edition" aria-labelledby="editionTitle">
+<div><span>PRIVATE RESEARCH PREVIEW</span><h2 id="editionTitle">The full edition</h2>
+<p>This demo compares recorded examples. The private build runs the origin evaluator and production planner locally on your own data.</p></div>
+<div class="editionLines"><article><h3>Evaluate your own BOM</h3><p>Import multi-level recipes, compare revisions and inspect the evidence behind each decision in Studio, the CLI or Python.</p></article>
+<article><h3>Plan production locally</h3><p>Explore shared stock, shifts, setup times and purchasing costs across orders. The private solver and rule packages stay outside this site.</p></article>
+<article><h3>Validation in progress</h3><p>Live ERP checks and independent rule review are pending. Automatic PEM decisions after 20 December 2026 remain on hold. There is no public full-edition download or hosted evaluation service.</p></article></div>
+</section>
+<section id="scope">
+<div><h2>Scope &amp; evidence</h2><p>OriginDAG is a research preview. A passing example does not establish legal origin or grant a tariff preference.</p></div>
+<div class="questions">
+<details><summary>What can I change in this demo?</summary><p>Choose suppliers for two orders of motors, bicycles, T-shirts or chocolate. Select an order and follow a component into the finished product. Open Materials for order quantities and prices, or select an operation below the tree to locate it on the Gantt. Recommended plan ranks the enabled supplier pairs. Choose an objective and open Why this plan? for the ranking. Compare scenarios shows two plans side by side. Each sector keeps its own changes while this page is open. Compare origin outcomes, illustrative duty, factory cost and delivery. Adjust quantities, shifts and deadlines. Move operations in the Gantt chart. In the origin explorer, choose a frame value, a sugar weight or a steel input code. The explorer switches between 26 recorded outcomes. Prices and weights are illustrative. This public preview contains no evaluation engine, rule database or ERP connection.</p></details>
+<details><summary>Which agreements are represented?</summary><p>The motor example uses the Türkiye–UK FTA. The bicycle and chocolate examples use the EU–UK Trade and Cooperation Agreement. The T-shirt uses revised PEM and the steel example uses the 2012 framework. Each example shows its historical assessment date. Automatic PEM decisions after 20 December 2026 await a verified protocol matrix.</p></details>
+<details><summary>What else can the research engine do?</summary><p>The private build reads multi-level bills of materials, compares revisions and checks which supplier evidence is missing. Its production planner can allocate scarce stock across orders while accounting for shifts, setup time and purchasing costs. You can explore selected sourcing and production results in the planner.</p></details>
+<details><summary>How were the results checked?</summary><p>For the 0.15.1-preview.1 release, 47 reference reports matched across the command-line application, Python package and WebAssembly Studio. This checks implementation consistency. It does not certify the rules. SAP Business One and Business Central tests used a local HTTPS fixture.</p></details>
+<details><summary>Where does my data go?</summary><p>The demo runs in this browser. It accepts no uploads and sends no calculation requests. Only your theme preference is stored locally. Exports contain only the selected example and any local schedule adjustments.</p></details>
+</div></section>
+<dialog id="compareDialog" aria-labelledby="compareTitle">
+<div class="modalhead"><h2 id="compareTitle">Compare scenarios</h2><button id="dismiss" aria-label="Close comparison" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p id="caseRef"></p>
+<div class="pair">
+<section><label for="pickA">Scenario A</label><select id="pickA"></select><div id="summaryA"></div></section>
+<section><label for="pickB">Scenario B</label><select id="pickB"></select><div id="summaryB"></div></section>
+</div>
+<div id="difference" role="status"></div>
+<div class="actions"><button id="swap" class="secondary">⇄ &nbsp;Swap</button><button id="savePair" class="secondary">Save comparison</button><button class="primary" id="apply">Use scenario B →</button></div>
+</dialog>
+</main>
+<footer><div class="wrap"><a class="kd-brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="7" fill="#181e2d"/><path d="M8 8 24 16 8 24Z" stroke="#94aafd" stroke-width="1.7"/><circle cx="8" cy="8" r="3.8" fill="#93aaff"/><circle cx="8" cy="24" r="3.8" fill="#e5ebff"/><circle cx="24" cy="16" r="4" fill="#e9aa51"/></svg><span>OriginDAG</span></a><a href="https://korayoner.dev/">Koray Öner</a><a href="mailto:iletisim@korayoner.dev">Contact</a><a href="https://research.korayoner.dev/">Research <svg viewBox="0 0 18 18"><path d="M4 14 14 4M5 4h9v9"/></svg></a><a href="https://oss.korayoner.dev/">Project directory <svg viewBox="0 0 18 18"><path d="M4 14 14 4M5 4h9v9"/></svg></a><a class="up" href="#top">Back to top ↑</a></div></footer>
+</body></html>

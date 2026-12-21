@@ -1,0 +1,392 @@
+#bill {
+  padding: 16px 22px 20px;
+  border-bottom: 1px solid var(--l);
+  scroll-margin-top: 15px;
+}
+.billTop,
+.partHeading,
+#billLegend,
+.bomNode b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.billTop {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  gap: 12px 20px;
+}
+#billViews {
+  margin-left: auto;
+}
+#bill .scenes button {
+  font-size: 12px;
+}
+#billOrders span {
+  opacity: 0.86;
+  margin-left: 4px;
+  font-weight: 400;
+}
+.billGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  border-radius: 10px;
+  border: 1px solid var(--l);
+  overflow: hidden;
+  background: var(--paper);
+}
+.billMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#billCanvas {
+  background-image: radial-gradient(var(--grid) 0.9px, transparent 1px);
+  background-size: 17px 17px;
+  display: grid;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+}
+.partsMap {
+  position: relative;
+  width: 100%;
+}
+.linksMap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--fine);
+}
+.linksMap path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.linksMap .lit {
+  stroke: var(--a);
+  stroke-width: 2.25;
+}
+.bomNode {
+  display: block;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: min(169px, calc(var(--width) - 24px));
+  background: var(--panel);
+  border: 1px solid var(--l);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  min-height: 73px;
+  box-shadow: 0 3px 6px #0000000a;
+  --tone: var(--m);
+}
+.bomNode.good {
+  --tone: var(--ok);
+}
+.bomNode.warn {
+  --tone: var(--amber);
+}
+.bomNode.onPath {
+  border-color: var(--a);
+}
+.bomNode:hover,
+.bomNode[aria-pressed='true'] {
+  border-color: var(--a);
+  background: color-mix(in srgb, var(--a) 13%, var(--panel));
+  box-shadow: 0 0 0 2px var(--kd-accent-bg);
+}
+.bomNode b {
+  font-size: 12px;
+  gap: 6px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.bomNode svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--a);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.bomNode i,
+#billLegend span:not(:first-child):before {
+  margin-left: auto;
+  display: inline-block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--tone);
+  flex-shrink: 0;
+}
+.bomNode span,
+.bomNode small,
+#billDetails small,
+#billSteps small {
+  display: block;
+  font: 11px/1.45 var(--mono);
+  color: var(--m);
+}
+.bomNode small {
+  margin: 5px 0 2px;
+}
+.bomNode span {
+  color: var(--t);
+}
+#billLegend {
+  padding: 7px 14px 12px;
+  color: var(--m);
+  font-size: 11px;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+#billLegend span:not(:first-child):before {
+  content: '';
+  margin-right: 6px;
+}
+#billLegend .yes {
+  --tone: var(--ok);
+}
+#billLegend .no {
+  --tone: var(--amber);
+}
+#billSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--l);
+}
+#billSteps button {
+  padding: 11px 14px;
+  text-align: left;
+}
+#billSteps button + button {
+  border-left: 1px solid var(--l);
+}
+#billSteps b {
+  font-size: 12px;
+  font-weight: 560;
+  display: flex;
+  justify-content: space-between;
+}
+#billSteps span,
+#billSteps .related b {
+  color: var(--a);
+}
+#billSteps small {
+  margin-top: 4px;
+}
+#billSteps button:hover:enabled,
+.billTable button:hover,
+.billTable button[aria-pressed='true'] {
+  background: var(--kd-accent-bg);
+  color: var(--a);
+}
+#billSteps button:disabled {
+  opacity: 0.6;
+}
+#billDetails {
+  border-left: 1px solid var(--l);
+  background: var(--panel);
+  padding: 18px;
+  align-self: stretch;
+}
+#billDetails p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--m);
+  margin: 8px 0;
+}
+.partHeading {
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.partHeading b {
+  font-size: 11px;
+}
+.partDecision {
+  border-top: 1px solid var(--l);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.billTable {
+  background: var(--paper);
+  padding: 0 6px;
+}
+.billTable > * {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.6fr 0.8fr;
+  align-items: center;
+  width: 100%;
+  gap: 5px;
+  font-size: 12px;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--hair);
+}
+.billTable > div,
+.billTable small {
+  color: var(--m);
+  font-size: 11px;
+}
+.billTable small {
+  display: block;
+  margin-top: 3px;
+}
+.billTable > div:last-child {
+  border: none;
+  color: var(--t);
+}
+.billTable > * > :nth-last-child(-n + 2) {
+  text-align: right;
+  font-family: var(--mono);
+}
+@media (max-width: 1050px) {
+  .billGrid {
+    grid-template-columns: 1fr;
+  }
+  #billDetails {
+    border-left: 0;
+    border-top: 1px solid var(--l);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    align-content: start;
+  }
+  #billDetails > :not(.partDecision) {
+    grid-column: 1;
+  }
+  .partDecision {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    border: none;
+    margin: 0;
+    padding: 0 0 0 18px;
+    border-left: 1px solid var(--l);
+  }
+}
+@media (max-width: 800px) {
+  #bill {
+    padding: 14px;
+  }
+  .billTop {
+    gap: 8px 12px;
+  }
+  #billOrders {
+    order: 3;
+    width: 100%;
+  }
+  #billOrders button {
+    flex: 1;
+  }
+  .bomNode {
+    padding: 7px;
+    width: calc(var(--width) - 18px);
+  }
+  .bomNode b {
+    gap: 3px;
+  }
+}
+@media (max-width: 650px) {
+  #billDetails {
+    display: block;
+    padding: 14px;
+  }
+  .partDecision {
+    border: 0;
+    border-top: 1px solid var(--l);
+    margin-top: 12px;
+    padding: 12px 0 0;
+  }
+  #billCanvas {
+    padding: 4px;
+  }
+  .bomNode {
+    width: min(175px, calc(var(--width) - 6px));
+    text-align: center;
+    min-height: 78px;
+    padding: 6px 2px;
+  }
+  .bomNode b {
+    justify-content: center;
+    font-size: 11px;
+    line-height: 1.1;
+    flex-wrap: wrap;
+  }
+  .bomNode i {
+    margin-left: 2px;
+    width: 6px;
+    height: 6px;
+  }
+  .bomNode span,
+  .bomNode small,
+  #billSteps small {
+    font-size: 10px;
+  }
+  #billLegend {
+    font-size: 10px;
+    padding: 8px;
+    gap: 5px 9px;
+  }
+  #billSteps button {
+    padding: 8px 5px;
+  }
+  #billSteps b {
+    font-size: 11px;
+  }
+  #bill .scenes button {
+    padding: 6px;
+    font-size: 11px;
+  }
+  #billSteps span {
+    display: none;
+  }
+  .billTable {
+    padding: 0;
+  }
+  .billTable > * {
+    padding: 9px 3px;
+    font-size: 11px;
+  }
+  .billTable small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 460px) {
+  .bomNode svg {
+    display: none;
+  }
+  .bomNode small,
+  .bomNode span {
+    font-size: 9px;
+    letter-spacing: -0.04em;
+  }
+  #billOrders span {
+    display: none;
+  }
+  #bill {
+    padding: 12px 8px;
+  }
+  #billTitle {
+    font-size: 14px !important;
+  }
+  .billTop {
+    gap: 6px;
+  }
+  #billLegend span:first-child {
+    flex-basis: 100%;
+  }
+  #bill .scenes button {
+    padding: 6px 4px;
+  }
+  #billSteps b {
+    font-size: 10px;
+  }
+}

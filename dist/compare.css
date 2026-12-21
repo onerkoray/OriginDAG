@@ -1,0 +1,584 @@
+#planning.comparing [data-scene],
+#planning.comparing .demoheading .scenes,
+#planning [hidden] {
+  display: none;
+}
+.planModes,
+.planModes button,
+.duoHead,
+.duoActions,
+.duoActions label,
+.duoSelection,
+.duoSection,
+.duoLabel,
+.duoCost dl div,
+.duoFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.planModes {
+  margin: 0 0 14px;
+  gap: 16px;
+  scroll-margin-top: 12px;
+}
+.planModes button {
+  gap: 7px;
+  justify-content: center;
+}
+#dualMode svg {
+  width: 15px;
+  height: 15px;
+}
+#dualMode[aria-pressed='false'] {
+  color: var(--a);
+}
+#modeTip,
+#dual small,
+#dual .duoNote,
+.duoActions,
+.duoFoot {
+  color: var(--m);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#dual {
+  --g: 21px;
+  --line: 1px solid var(--l);
+  font-size: 13px;
+}
+#dual small {
+  display: block;
+  font-size: 11.5px;
+}
+#dual .saving {
+  color: var(--ok);
+}
+#dual .extra {
+  color: var(--amber);
+}
+.duoHead,
+.duoSelection,
+.duoSection {
+  padding: 13px var(--g);
+  flex-wrap: wrap;
+  border-bottom: var(--line);
+}
+.duoHead,
+.duoLabel,
+.duoCost dl div {
+  justify-content: space-between;
+}
+.duoHead,
+.duoSelection {
+  background: var(--paper);
+}
+#duoFacts {
+  margin-top: 3px;
+}
+.duoActions {
+  flex-wrap: wrap;
+}
+.duoActions button,
+.duoApply button {
+  padding: 8px 12px;
+  font-weight: 550;
+  border-radius: 7px;
+  border: var(--line);
+  color: var(--t);
+}
+.duoActions button:hover,
+.duoApply button:hover,
+.duoChart button:hover {
+  background: var(--raised);
+}
+#dual select {
+  font-size: 13px;
+  padding: 7px 8px;
+  min-width: 0;
+}
+#dual #duoRate {
+  width: auto;
+}
+.duoGrid,
+.duoPick,
+.duoCost {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.duoGrid > :nth-child(2) {
+  border-left: var(--line);
+}
+#dual .p0 {
+  --ink-plan: var(--violet);
+}
+#dual .p1 {
+  --ink-plan: var(--mint);
+}
+.duoPlan,
+.duoTime {
+  padding: 15px var(--g);
+}
+.duoLabel {
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.duoLabel strong {
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--ink-plan);
+}
+.duoPick {
+  gap: 15px;
+}
+.duoPick label {
+  min-width: 0;
+  font-size: 12px;
+}
+.duoPick select {
+  margin: 6px 0;
+}
+.duoPick small,
+.duoClock small,
+#dual .duoExplain small,
+#dual .duoVerdict small {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.duoCost {
+  margin-top: 13px;
+  border-top: 1px solid var(--hair);
+  padding-top: 12px;
+  gap: 14px;
+  align-items: center;
+}
+.duoCost strong {
+  display: block;
+  font: 600 clamp(20px, 2.2vw, 30px) / 1.4 var(--mono);
+  letter-spacing: -0.045em;
+}
+.duoCost dl,
+.duoCost dd {
+  margin: 0;
+}
+.duoCost dt {
+  color: var(--m);
+}
+.duoCost dl div {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.duoCost dd,
+.duoDelta strong {
+  font: 500 13px var(--mono);
+}
+.duoDelta {
+  display: grid;
+  grid-template-columns: 1.8fr repeat(5, minmax(0, 1fr));
+  border-block: var(--line);
+  background: var(--kd-accent-bg);
+  padding: 14px var(--g);
+  align-items: center;
+  gap: 9px;
+}
+.duoDelta strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+}
+.duoDelta > div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--l);
+}
+.duoSection small,
+.duoSelection small {
+  margin-left: auto;
+}
+.duoSelection {
+  gap: 20px;
+}
+#dual .scenes button {
+  font-size: 12px;
+}
+.duoBill {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  min-width: 0;
+}
+.duoBill .duoLabel {
+  padding: 14px var(--g) 0;
+}
+.duoMap {
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--grid) 0.8px, transparent 0.9px);
+  background-size: 16px 16px;
+  border-block: var(--line);
+  padding: 5px;
+}
+.duoMap .bomNode {
+  width: min(147px, calc(var(--width) - 16px));
+  padding: 7px;
+}
+.duoMap .bomNode svg {
+  display: none;
+}
+.duoMap .bomNode b {
+  gap: 3px;
+  font-size: 11.5px;
+}
+.duoMap .bomNode span,
+#dual .duoMap .bomNode small {
+  font-size: 10px;
+}
+.duoMap .changedInput:after {
+  content: '';
+  position: absolute;
+  inset: auto 22% -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-plan);
+}
+.duoExplain,
+.duoVerdict {
+  padding: 13px var(--g);
+}
+.duoExplain p,
+.duoVerdict p {
+  margin: 6px 0;
+  color: var(--m);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.duoExplain small {
+  margin-top: 4px;
+}
+.duoVerdict {
+  border-top: 1px solid var(--hair);
+}
+.duoList {
+  background: var(--paper);
+  border-top: var(--line);
+}
+.duoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  border-bottom: 1px solid var(--l);
+  padding: 9px var(--g);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.duoRow span + span {
+  text-align: right;
+  font-family: var(--mono);
+}
+.duoRow.altered {
+  box-shadow: inset 3px 0 var(--ink-plan);
+}
+.duoRow:hover,
+.duoRow[aria-pressed='true'] {
+  background: var(--kd-accent-bg);
+}
+.duoFoot {
+  border-block: var(--line);
+  background: var(--paper);
+  padding: 10px var(--g);
+  font-family: var(--mono);
+}
+.duoChart {
+  border: var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 11px;
+}
+.duoChart > * {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+.duoChart > * + * {
+  border-top: 1px solid var(--hair);
+}
+.duoChart b {
+  padding-left: 9px;
+  font-weight: 500;
+}
+.duoChart > * > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+}
+.duoChart span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 31px;
+  border-left: 1px solid var(--l);
+  color: var(--ink-plan);
+  font-family: var(--mono);
+}
+.duoChart > div:first-child span {
+  color: var(--m);
+}
+.duoChart i {
+  position: absolute;
+  height: 19px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink-plan) 34%, transparent);
+  border: 1px solid var(--ink-plan);
+}
+.duoChart em {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--ink-plan) 3px 4px);
+}
+.duoChart [aria-pressed='true'] {
+  background: var(--kd-accent-bg);
+  color: var(--a);
+}
+.duoClock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+  margin-top: 13px;
+  align-items: baseline;
+}
+.duoApply {
+  padding: 15px var(--g);
+  gap: 20px;
+}
+.duoApply button {
+  background: var(--kd-accent-bg);
+  color: var(--a);
+}
+.duoNote {
+  padding: 0 var(--g) 16px;
+}
+@media (max-width: 1030px) {
+  #dual {
+    --g: 14px;
+  }
+  .duoDelta {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .duoDelta > div:first-child {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .duoDelta > div + div {
+    padding-left: 0;
+    border: 0;
+  }
+  .duoPick {
+    gap: 8px;
+  }
+  .duoCost {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .duoCost > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .duoCost strong {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .duoCost > div small:nth-of-type(n + 2) {
+    text-align: right;
+  }
+  #modeTip {
+    display: none;
+  }
+  .duoMap .bomNode {
+    width: min(145px, calc(var(--width) - 9px));
+  }
+  .duoMap .bomNode b {
+    font-size: 11px;
+  }
+  .duoChart > * {
+    grid-template-columns: 85px minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .duoPick {
+    grid-template-columns: 1fr;
+  }
+  .duoCost > div {
+    display: block;
+  }
+  .duoCost > div small:nth-of-type(n + 2) {
+    text-align: left;
+  }
+  .duoHead {
+    gap: 8px;
+  }
+  .duoMap .bomNode {
+    padding: 5px 3px;
+  }
+  .duoMap .bomNode b {
+    font-size: 10px;
+  }
+  #dual .duoMap .bomNode small,
+  .duoMap .bomNode span {
+    font-size: 9px;
+  }
+}
+@media (max-width: 680px) {
+  #dual {
+    --g: 10px;
+  }
+  .planModes .scenes {
+    width: 100%;
+  }
+  .planModes button {
+    flex: 1;
+    padding: 7px 2px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  #dualMode svg {
+    display: none;
+  }
+  .duoLabel {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .duoLabel strong {
+    font-size: 12px;
+  }
+  #dual small {
+    font-size: 10.5px;
+  }
+  .duoActions {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .duoActions label {
+    gap: 4px;
+  }
+  .duoActions button,
+  #dual #duoRate {
+    padding: 6px 5px;
+    font-size: 11px;
+  }
+  #dual select {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+  .duoSelection,
+  .duoSection {
+    gap: 6px;
+  }
+  #dual h3 {
+    font-size: 14px;
+  }
+  .duoCost dl div,
+  .duoCost dd {
+    font-size: 11px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .duoCost strong {
+    font-size: 19px;
+  }
+  .duoDelta {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .duoDelta strong {
+    font-size: 12px;
+  }
+  .duoRow {
+    display: block;
+    font-size: 12px;
+    min-height: 92px;
+  }
+  .duoRow span + span {
+    text-align: left;
+    display: block;
+    margin-top: 4px;
+  }
+  .duoExplain,
+  .duoVerdict,
+  .duoExplain p,
+  .duoVerdict p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .duoChart > * {
+    display: block;
+  }
+  .duoChart span {
+    height: 26px;
+    font-size: 9px;
+  }
+  .duoChart b {
+    padding-left: 5px;
+  }
+  .duoChart > * > div span:first-child {
+    border: 0;
+  }
+  .duoChart b {
+    display: block;
+    padding-block: 3px;
+  }
+  .duoClock {
+    font-size: 11px;
+    display: grid;
+  }
+  .duoApply {
+    gap: 8px;
+  }
+  .duoApply button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .duoFoot {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .duoCost dl div {
+    display: block;
+  }
+  .duoCost dd {
+    line-height: 1.5;
+  }
+  .duoChart span {
+    font-size: 8px;
+  }
+  #dual {
+    --g: 7px;
+  }
+  .duoPick small {
+    min-height: 32px;
+  }
+}
+
+.duoDelivery {
+  padding: 9px var(--g);
+  font: 12px/1.5 var(--mono);
+  border-bottom: var(--line);
+}
+#dual .duoPick label {
+  display: block;
+}
+#planning .planModes .scenes button[aria-pressed='true'] {
+  color: var(--a);
+}
+@media (max-width: 680px) {
+  .duoDelivery {
+    font-size: 11px;
+  }
+}
