@@ -18,6 +18,12 @@ Reassigning both orders to Spoke / Alpen raises factory cost by €17.95 relativ
 
 OriginDAG connects preferential origin analysis with sourcing and production planning. This English preview uses recorded results from the private research build `0.15.1-preview.1`. It runs offline without accounts or installation.
 
+## Cite the working paper
+
+Öner, K. (2026). *[When duty changes the supplier choice](https://doi.org/10.5281/zenodo.25530469)* (version 0.3). Zenodo. [DOI 10.5281/zenodo.25530469](https://doi.org/10.5281/zenodo.25530469)
+
+The study compares 1,296 supplier assignments across four synthetic production cases. At 10% duty, choosing by total cost lowers the bill in 72 of 144 settings. The [replication archive](https://zenodo.org/records/25530469) contains six tables and three Python scripts for checking the calculations against the [recorded showcase](https://github.com/onerkoray/OriginDAG/releases/tag/showcase-v0.15.1-rc.2). The paper and synthetic data use CC BY 4.0. MIT covers only those three scripts. Neither license applies to this repository or the private engine.
+
 ## Try the four products
 
 Extract the repository, open [dist/index.html](dist/index.html) in a browser and select **Run the demo**. Choose **Bicycles** and change order B from **Orbit** to **Spoke**. Watch the origin count, import duty, total and Gantt update together. Select **Details** for the reason. Repeat the experiment with [all four products](docs/SECTORS.md). Each product keeps its own edits while the page stays open.

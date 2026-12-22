@@ -708,6 +708,12 @@ footer a:hover {
 #scope h2 {
   margin-bottom: 15px;
 }
+#working-paper { margin-top: 24px; border-top: 1px solid var(--l); padding-top: 20px; }
+#working-paper h3 { font-size: 18px; line-height: 1.35; margin: 0; }
+#scope #working-paper p { margin: 6px 0 10px; }
+#working-paper a { color: var(--a); text-underline-offset: 4px; }
+#working-paper a:hover { text-decoration: underline; }
+#working-paper > a { font: 12px var(--mono); overflow-wrap: anywhere; }
 details {
   border-top: 1px solid var(--l);
 }

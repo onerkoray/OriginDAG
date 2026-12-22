@@ -105,6 +105,16 @@ for (const key of ['og','twitter']) {
 const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
 assert.equal(data['@type'],'WebApplication');
 assert.equal(data.url,origin);
+const paper = data.subjectOf;
+assert.equal(paper['@type'], 'ScholarlyArticle');
+assert.equal(paper.identifier, '10.5281/zenodo.25530469');
+assert.equal(paper.url, 'https://doi.org/' + paper.identifier);
+assert.equal(paper.author['@id'], 'https://orcid.org/0009-0005-8730-3577');
+assert(page.includes('href="' + paper.url + '">' + paper.name));
+assert(page.includes('DOI ' + paper.identifier));
+assert(readFileSync('README.md', 'utf8').includes(paper.url));
+const citation = readFileSync('CITATION.cff', 'utf8').split('preferred-citation:')[1];
+for (const field of ['title: "' + paper.name + '"', 'doi: "' + paper.identifier + '"', 'version: "' + paper.version + '"']) assert(citation.includes(field));
 assert.equal(data.image,meta('og:image'));
 assert.equal(data.description,meta('description'));
 assert.equal(read('robots.txt').trim(),'User-agent: *\nAllow: /\n\nSitemap: '+origin+'sitemap.xml');
