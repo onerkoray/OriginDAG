@@ -18,6 +18,11 @@ export function standalone() {
     }
     html = html.replace('<link rel="stylesheet" href="' + name + '.css">', () => '<style>' + css + '</style>');
   }
+  for (const ext of ['mp4', 'webm']) {
+    const file = 'overview.' + ext;
+    const url = 'data:video/' + ext + ';base64,' + bytes(file).toString('base64');
+    html = html.replace('src="' + file + '"', () => 'src="' + url + '"');
+  }
   const icon = Buffer.from(read('mark.svg').trim()).toString('base64');
   html = html.replace('href="mark.svg"', 'href="data:image/svg+xml;base64,' + icon + '"');
   for (const name of ['samples', 'app', 'plans', 'trade', 'sectors', 'bom', 'compare', 'recommend', 'planner']) {

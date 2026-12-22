@@ -619,3 +619,14 @@ const demoIcons = {
   };
   choose('bike');
 })();
+
+(() => {
+  const dialog = document.getElementById('caseFilm');
+  const film = dialog.querySelector('video');
+  document.getElementById('watchCase').addEventListener('click', () => {
+    dialog.showModal();
+    film.play().catch(() => { /* Native controls remain available. */ });
+  });
+  document.getElementById('closeCase').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => film.pause());
+})();

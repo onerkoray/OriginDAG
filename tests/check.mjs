@@ -19,14 +19,14 @@ function files(dir = '') {
 }
 assert.deepEqual(files().sort(), approved.sort(), 'Unexpected files in showcase');
 for (const f of approved) {
-  if (f === 'dist/og.png') continue;
+  if (['dist/og.png','dist/overview.mp4','dist/overview.webm'].includes(f)) continue;
   if (f.endsWith('.woff2')) {
     assert.equal(readFileSync(f).subarray(0,4).toString(), 'wOF2');
     continue;
   }
   if (f.endsWith('.md')) {
     for (const [,ref] of read(f).matchAll(/\]\(([^)]+)\)/g)) {
-      if (!ref.startsWith('https://')) assert(existsSync(resolve(dirname(f),ref)),ref);
+      if (!ref.startsWith('https://') && !ref.startsWith('mailto:iletisim@korayoner.dev?')) assert(existsSync(resolve(dirname(f),ref)),ref);
     }
   }
   const content = read(f);
@@ -41,7 +41,7 @@ for (const f of approved) {
 const deployment = JSON.parse(read('vercel.json'));
 assert.equal(deployment.outputDirectory, 'dist');
 assert.equal(deployment.buildCommand, 'node tests/site.mjs');
-assert.equal(approved.filter(f => f.startsWith('dist/')).length, 26);
+assert.equal(approved.filter(f => f.startsWith('dist/')).length, 28);
 const data = read('dist/samples.js');
 assert.equal(createHash('sha256').update(data).digest('hex'),'fa6340af670e4e4c5f7ab6d968c238c898b73476c9834848125cf241c9a6bdc9');
 const records = JSON.parse(data.split('const samples=')[1].trim().slice(0,-1));
@@ -57,6 +57,10 @@ assert.equal(page.match(/<script>/g).length,9);
 assert.doesNotMatch(page,/<script[^>]+src=|url\(fonts|<link rel="stylesheet"|<iframe|<form\b|<input[^>]+type="file"/i);
 assert(page.includes(read('dist/app.js').trim()));
 assert(page.includes(data.trim()));
+for (const ext of ['mp4', 'webm']) {
+  assert(page.includes('src="data:video/' + ext + ';base64,' + readFileSync('dist/overview.' + ext).toString('base64') + '"'));
+}
+assert(read('README.md').includes('\n\n## Publishing checks\n'));
 for (const [,ref] of page.matchAll(/href="#([^"]+)"/g)) assert(page.includes('id="'+ref+'"'),ref);
 await import('./site.mjs');
 console.log('Verified file list, links, 26 records and self-contained HTML.');

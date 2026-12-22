@@ -81,8 +81,24 @@
 <div class="copyblock">
 <div class="kicker"><i></i>Research preview<span>v0.15.1-preview.1</span></div>
 <h1>Rules of origin,<br><em>part by part.</em></h1>
-<p>Find a supplier plan for your priorities. Compare origin, duty, total cost and delivery across four sample products.</p>
+<p>Compare suppliers, duty and delivery in four recorded cases. The core engine stays private.</p>
 <div class="cta"><a href="#planning" class="primary">Run the demo <svg viewBox="0 0 20 20"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a><a href="#edition" class="secondary">Full edition <svg viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>
+<div class="caseLinks">
+<button type="button" id="watchCase" aria-haspopup="dialog" aria-controls="caseFilm"><span aria-hidden="true">▶</span> Watch the case · 40s</button>
+<a href="mailto:iletisim@korayoner.dev?subject=OriginDAG%20pilot%20discussion">Discuss a pilot ↗</a>
+</div>
+<small class="pilotNote">Please use fictional examples only. No file uploads.</small>
+<dialog id="caseFilm" aria-labelledby="caseTitle">
+<div class="modalhead"><h2 id="caseTitle">Nine bicycles due Friday</h2><button type="button" id="closeCase" aria-label="Close video" autofocus>×</button></div>
+<video controls playsinline preload="none" aria-label="Two bicycle sourcing plans compared at 10% and 0% duty">
+<source src="overview.mp4" type="video/mp4">
+<source src="overview.webm" type="video/webm">
+</video>
+<details><summary>Read the video transcript</summary>
+<p>Four bicycles in A and five in B are due Friday. Alpen / Orbit costs €748.97 at the factory. Five units incur 10% duty on €100 each. Total cost is €798.97.</p>
+<p>Spoke / Alpen costs €766.92 at the factory. All nine qualify in this example. Factory cost rises €17.95, duty falls €50.00 and the total drops €32.05 net. A arrives Wednesday and B Thursday, each a day earlier.</p>
+<p>At 0% duty, the original plan costs €17.95 less. Try Bicycles and select Lowest total. The four examples use fictional suppliers and exclude VAT, freight and brokerage.</p></details>
+</dialog>
 </div>
 <div class="drawing"><svg class="cycle" viewBox="0 0 650 428" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Technical drawing of the bicycle sample, with a Taiwanese frame, two wheel assemblies and a British drive" role="group">
 <defs>
@@ -255,7 +271,7 @@
 <p>This demo compares recorded examples. The private build runs the origin evaluator and production planner locally on your own data.</p></div>
 <div class="editionLines"><article><h3>Evaluate your own BOM</h3><p>Import multi-level recipes, compare revisions and inspect the evidence behind each decision in Studio, the CLI or Python.</p></article>
 <article><h3>Plan production locally</h3><p>Explore shared stock, shifts, setup times and purchasing costs across orders. The private solver and rule packages stay outside this site.</p></article>
-<article><h3>Validation in progress</h3><p>Live ERP checks and independent rule review are pending. Automatic PEM decisions after 20 December 2026 remain on hold. There is no public full-edition download or hosted evaluation service.</p></article></div>
+<article><h3>Validation in progress</h3><p>Live ERP checks and independent rule review are pending. The demo uses fixed historical examples. The private build pauses automatic PEM decisions for dates after 20 December 2026 until the protocol matrix is verified. There is no public full-edition download or hosted evaluation service.</p></article></div>
 </section>
 <section id="scope">
 <div><h2>Scope &amp; evidence</h2><p>OriginDAG is a research preview. A passing example does not establish legal origin or grant a tariff preference.</p></div>

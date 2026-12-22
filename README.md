@@ -2,11 +2,19 @@
 
 # OriginDAG
 
+**Public interactive showcase · The core engine remains private.**
+
+[Watch the 40-second bicycle case](dist/overview.mp4) · [Read the transcript](docs/VIDEO.md) · [Discuss a pilot](mailto:iletisim@korayoner.dev?subject=OriginDAG%20pilot%20discussion)
+
+Use fictional data only. Please keep company files, declarations and customer details private.
+
 [![Showcase checks](https://github.com/onerkoray/OriginDAG/actions/workflows/showcase.yml/badge.svg?branch=main)](https://github.com/onerkoray/OriginDAG/actions/workflows/showcase.yml)
 
 [Open the interactive demo](https://origindag.korayoner.dev/) · [Offline downloads](https://github.com/onerkoray/OriginDAG/releases/tag/showcase-v0.15.1-rc.2) · [Explore the ranking method](docs/RECOMMENDATIONS.md)
 
-**Can a more expensive supplier reduce total cost?** Try it with electric motors, road bicycles, cotton T-shirts or chocolate. A switch from Orbit to Spoke adds €19.95 to the bicycle order, removes €50 of illustrative duty and brings delivery forward by two days.
+**Can a more expensive supplier reduce total cost?** Try it with electric motors, road bicycles, cotton T-shirts or chocolate. For nine bicycles at an assumed 10% rate, switching only B from Orbit to Spoke adds €19.95 at the factory and removes €50.00 in duty. The net reduction is €30.05. B arrives two days earlier. The last delivery moves up one day.
+
+Reassigning both orders to Spoke / Alpen raises factory cost by €17.95 relative to the initial plan. Duty falls by €50.00, so total cost drops by **€32.05 net**, from €798.97 to €766.92. Both orders arrive one day earlier.
 
 OriginDAG connects preferential origin analysis with sourcing and production planning. This English preview uses recorded results from the private research build `0.15.1-preview.1`. It runs offline without accounts or installation.
 
@@ -81,7 +89,7 @@ The colored marks below the slider are individual records. Their spacing represe
 
 ## Full edition
 
-The private research preview runs locally and accepts user-supplied bills of materials. It includes Studio, a command-line interface and Python bindings. Live ERP validation and independent rule review are pending. Automatic PEM decisions after 20 December 2026 remain on hold. There is no public download of the full edition or hosted calculation service.
+The private research preview runs locally and accepts user-supplied bills of materials. It includes Studio, a command-line interface and Python bindings. Live ERP validation and independent rule review are pending. The demo uses fixed historical examples. The private build pauses automatic PEM decisions for dates after 20 December 2026 until the protocol matrix is verified. There is no public download of the full edition or hosted calculation service.
 
 ## What the project studies
 
@@ -98,9 +106,11 @@ node tests/check.mjs
 node scripts/standalone.mjs
 ```
 
-The second command writes `OriginDAG-Advisor-0.15.1.html` locally. It embeds the same interface, records, fonts and notices. Neither command publishes anything.
+The second command writes `OriginDAG-Advisor-0.15.1.html` locally. It embeds the same interface, records, local video, fonts and notices. Neither command publishes anything.
 
-For feedback, contact iletisim@korayoner.dev. ## Publishing checks
+For feedback, contact iletisim@korayoner.dev.
+
+## Publishing checks
 
 [GitHub Actions](https://github.com/onerkoray/OriginDAG/actions/workflows/showcase.yml) runs the full checks on pull requests, pushes to main and showcase tags. The [Vercel configuration](vercel.json) runs `node tests/site.mjs` before serving the static files in `dist/`. The checks cover supplier rankings, material totals, delivery dates, recorded origin decisions and publishing metadata. They also reject unlisted assets and unexpected changes to fonts or the social image.
 

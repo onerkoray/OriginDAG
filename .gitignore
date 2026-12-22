@@ -55,3 +55,6 @@
 !/dist/robots.txt
 !/dist/sitemap.xml
 !/tests/site.mjs
+!/dist/overview.mp4
+!/dist/overview.webm
+!/docs/VIDEO.md

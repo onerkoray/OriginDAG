@@ -24,6 +24,8 @@ const expected = [
   'kit.css',
   'mark.svg',
   'og.png',
+  'overview.mp4',
+  'overview.webm',
   'planner.css',
   'planner.js',
   'plans.js',
@@ -37,6 +39,8 @@ const expected = [
   'trade.js',
 ];
 const assets = new Map([
+  ['overview.mp4', '0c43266ae77edc15ac421c1e6bf737c9f2b7d60a524e700e546d9d1bc35f060d'],
+  ['overview.webm', '6cc8ab011e350bc24b10e61cf5f293ebbe786c77e2f9590d575a4bef15f177a0'],
   ['fonts/inter-latin-ext-wght-normal.woff2', '34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956'],
   ['fonts/inter-latin-wght-normal.woff2', '3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62'],
   ['fonts/jetbrains-mono-latin-ext-wght-normal.woff2', '79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e'],
@@ -74,6 +78,12 @@ while (offset < png.length) {
 assert.equal(offset,png.length);
 assert.equal(chunk,'IEND');
 const page = read('index.html');
+assert(page.includes('<video controls playsinline preload="none"'));
+assert(page.includes('href="mailto:iletisim@korayoner.dev?subject=OriginDAG%20pilot%20discussion"'));
+assert(page.includes('€32.05 net'));
+assert(page.includes('20 December 2026'));
+assert(readFileSync('vercel.json','utf8').includes("media-src 'self'; connect-src 'none'"));
+for (const ext of ['mp4','webm']) assert(page.includes('src="overview.'+ext+'"'));
 const meta = key => {
   const found = [...page.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)">/g)]
     .filter(m => m[1] === key);
