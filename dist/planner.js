@@ -1612,5 +1612,16 @@
   }
   for (const b of document.querySelectorAll('[data-product]'))
     b.onclick = () => switchProduct(b.dataset.product);
-  switchProduct('motor');
+  // A shared case opens the recorded example without replacing edits on repeat visits.
+  function openBicycleCase() {
+    if (!objectives.has('bike') && !stored.has('bike') && product !== 'bike')
+      objectives.set('bike', 'cost');
+    switchProduct('bike');
+  }
+  if (location.hash === '#bicycles') openBicycleCase();
+  else switchProduct('motor');
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#bicycles') openBicycleCase();
+  });
+  document.querySelector('a[href="#bicycles"]').addEventListener('click', openBicycleCase);
 })();

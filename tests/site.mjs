@@ -81,6 +81,8 @@ const page = read('index.html');
 assert(page.includes('<video controls playsinline preload="none"'));
 assert(page.includes('href="mailto:iletisim@korayoner.dev?subject=OriginDAG%20pilot%20discussion"'));
 assert(page.includes('€32.05 net'));
+assert(page.includes('id="bicycles"') && page.includes('href="#bicycles"'));
+assert(readFileSync('README.md', 'utf8').includes(origin + '#bicycles'));
 assert(page.includes('20 December 2026'));
 assert(readFileSync('vercel.json','utf8').includes("media-src 'self'; connect-src 'none'"));
 for (const ext of ['mp4','webm']) assert(page.includes('src="overview.'+ext+'"'));

@@ -4,6 +4,12 @@
 
 **Public interactive showcase · The core engine remains private.**
 
+## Launch · Can spending €17.95 more save €32.05?
+
+[Open the nine-bicycle case](https://origindag.korayoner.dev/#bicycles) and select **Compare with current**. At an illustrative 10% duty rate, the recommended pair of frame suppliers cuts duty by €50 and finishes a day earlier. Set the rate to zero and the original pair wins. The comparison excludes freight, VAT and brokerage.
+
+Try the same decision with motors, T-shirts or chocolate. The [working paper and replication data](https://doi.org/10.5281/zenodo.25530469) document the synthetic examples.
+
 [Watch the 40-second bicycle case](dist/overview.mp4) · [Read the transcript](docs/VIDEO.md) · [Discuss a pilot](mailto:iletisim@korayoner.dev?subject=OriginDAG%20pilot%20discussion)
 
 Use fictional data only. Please keep company files, declarations and customer details private.
@@ -26,7 +32,7 @@ The study compares 1,296 supplier assignments across four synthetic production c
 
 ## Try the four products
 
-Extract the repository, open [dist/index.html](dist/index.html) in a browser and select **Run the demo**. Choose **Bicycles** and change order B from **Orbit** to **Spoke**. Watch the origin count, import duty, total and Gantt update together. Select **Details** for the reason. Repeat the experiment with [all four products](docs/SECTORS.md). Each product keeps its own edits while the page stays open.
+Extract the repository, open [dist/index.html](dist/index.html) in a browser and select **Try the bicycle case**. Change order B from **Orbit** to **Spoke**. Watch the origin count, import duty, total and Gantt update together. Select **Details** for the reason. Repeat the experiment with [all four products](docs/SECTORS.md). Each product keeps its own edits while the page stays open.
 
 The three new calendars use illustrative operation times. The motor calendars come from the private planner. All four use recorded origin decisions.
 
